@@ -28,6 +28,26 @@ The dashboard will use:
 
 Statistical result files will be imported where required.
 
+### Processed Dataset Availability
+
+The processed dataset has been generated and validated.
+
+- Records: 10,000.
+- Columns: 19.
+- Missing or blank values: 0.
+- Duplicate records: 0.
+- Financial inconsistencies: 0.
+- Data retention: 100%.
+- Preserved negative profit records: 853.
+
+The shared schema, Power BI data types and CSV import
+requirements are documented in data/README.md.
+
+Use UTF-8 encoding, comma delimiter, period decimal
+separator and YYYY-MM-DD date format.
+
+Statistical result files are pending implementation.
+
 ## 4. Dashboard Requirements
 
 The dashboard will include:
@@ -75,6 +95,29 @@ The dashboard must be tested for:
 - Interactive filter functionality.
 - Consistency between selected Python and Power BI results.
 
+### Verified Reference Values
+
+The following values were independently verified
+using Python and the processed dataset.
+
+| Metric | Expected result |
+|---|---:|
+| Total sales | 9,998,409.55 |
+| Total cost | 7,677,550.59 |
+| Total profit | 2,320,858.96 |
+| Total quantity | 47,050 |
+| Total orders | 10,000 |
+| Unique customers | 800 |
+| Negative profit records | 853 |
+
+These reference values apply to the complete dataset
+without active filters.
+
+Power BI results must be compared with these values
+after configuring the correct data types.
+
+Negative profit records must not be excluded.
+
 ## 8. Responsibility
 
 Owner: Lyubi
@@ -106,4 +149,15 @@ Individual documentation will be stored in docs/lyubi/.
 
 ## 10. Current Status
 
-Dashboard implementation is pending.
+- Shared dataset schema: defined.
+- ETL implementation: completed.
+- Processed dataset generation: completed.
+- Processed dataset validation: completed.
+- ETL reproducibility verification: completed.
+- Financial reference values: verified.
+- Data processing tests and final integration: pending.
+- Statistical analysis implementation: pending.
+- Power BI dashboard implementation: pending.
+
+Dashboard development will begin after the data
+processing branch is reviewed and merged into main.
