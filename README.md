@@ -33,10 +33,28 @@ visualization of retail sales data using Python and Power BI.
 
 ## 4. Dataset
 
-The planned dataset is Sample Superstore.
+The selected dataset is DataBrighten Sample Sales Data
+(Sales Orders, 10,000 rows, seed 42).
 
-The final dataset source, usage conditions, structure and
-preprocessing steps will be documented in data/README.md.
+It contains 10,000 synthetic retail sales records
+and 19 columns covering the period 2023-2024.
+
+- Source: DataBrighten
+- License: CC0
+- Format: CSV
+- Original dataset: data/raw/sales_orders_raw.csv
+- Processed dataset: data/processed/sales_orders_cleaned.csv
+
+Source URL:
+https://databrighten.com/datasets/sales-orders/
+
+The dataset represents fictional retail operations.
+The analytical results demonstrate Business Intelligence
+methods rather than the performance of a real company.
+
+The dataset structure, source, license and preprocessing
+steps are documented in data/README.md.
+
 
 ## 5. Team Responsibilities
 
@@ -128,7 +146,8 @@ to avoid conflicting binary file changes.
 ## 11. Project Status
 
 Initial repository structure prepared.
-Implementation is pending.
+Dataset selected and original CSV verified locally.
+Data processing implementation is pending.
 
 ## 12. Data and Security
 

@@ -19,7 +19,7 @@ through interactive visualizations in Power BI.
 
 The dashboard will use:
 
-- data/processed/superstore_cleaned.csv
+- data/processed/sales_orders_cleaned.csv
 - results/descriptive_statistics.csv
 - results/correlation_analysis.csv
 - results/category_analysis.csv
