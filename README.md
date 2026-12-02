@@ -33,10 +33,28 @@ visualization of retail sales data using Python and Power BI.
 
 ## 4. Dataset
 
-The planned dataset is Sample Superstore.
+The selected dataset is DataBrighten Sample Sales Data
+(Sales Orders, 10,000 rows, seed 42).
 
-The final dataset source, usage conditions, structure and
-preprocessing steps will be documented in data/README.md.
+It contains 10,000 synthetic retail sales records
+and 19 columns covering the period 2023-2024.
+
+- Source: DataBrighten
+- License: CC0
+- Format: CSV
+- Original dataset: data/raw/sales_orders_raw.csv
+- Processed dataset: data/processed/sales_orders_cleaned.csv
+
+Source URL:
+https://databrighten.com/datasets/sales-orders/
+
+The dataset represents fictional retail operations.
+The analytical results demonstrate Business Intelligence
+methods rather than the performance of a real company.
+
+The dataset structure, source, license and preprocessing
+steps are documented in data/README.md.
+
 
 ## 5. Team Responsibilities
 
@@ -127,8 +145,63 @@ to avoid conflicting binary file changes.
 
 ## 11. Project Status
 
-Initial repository structure prepared.
-Implementation is pending.
+### Completed
+
+- Repository structure and team development workflow.
+- Dataset selection, licensing and source verification.
+- Python environment setup and dependency configuration.
+- Initial data quality analysis.
+- Shared data schema and processing specification.
+- Automated ETL pipeline implementation.
+- Processed dataset generation and validation.
+- ETL reproducibility verification using SHA-256.
+- Automated data processing test suite: 29 tests passed.
+- Data processing source code review and regression checks.
+- Repository synchronization and dataset integrity verification.
+
+### Verified Data Processing Results
+
+| Metric | Result |
+|---|---:|
+| Original records | 10,000 |
+| Processed records | 10,000 |
+| Dataset columns | 19 |
+| Removed records | 0 |
+| Data retention | 100% |
+| Missing or blank values | 0 |
+| Duplicate records | 0 |
+| Financial inconsistencies | 0 |
+| Preserved negative profit records | 853 |
+
+### Generate the Processed Dataset
+
+From the project root, using the configured Python environment:
+
+```bash
+python -m src.data_processing
+```
+
+The pipeline validates and processes the original dataset,
+generates the cleaned CSV and displays a detailed processing report.
+
+Repeated execution with the same input and verified environment
+produces an identical output file.
+
+### Run Automated Tests
+
+```bash
+python -m pytest -q
+```
+
+Verified result: 29 passed.
+
+### Pending
+
+- Individual data processing project documentation.
+- Data processing Pull Request and integration into main.
+- Statistical analysis and experiments.
+- Power BI dashboard implementation.
+- Final project integration, report and presentation.
 
 ## 12. Data and Security
 
