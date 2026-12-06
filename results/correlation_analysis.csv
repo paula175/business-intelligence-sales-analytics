@@ -1,0 +1,4 @@
+variable_x,variable_y,observations,pearson_correlation,pearson_p_value,spearman_correlation,spearman_p_value
+sales,profit,10000,0.8663525529603717,0.0,0.7981525378582107,0.0
+sales,cost,10000,0.9860005125614782,0.0,0.993060498278636,0.0
+cost,profit,10000,0.770947473489887,0.0,0.7365927610505647,0.0
