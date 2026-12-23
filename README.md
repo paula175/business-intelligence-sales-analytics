@@ -124,7 +124,7 @@ to avoid conflicting binary file changes.
 - Processed dataset.
 - Dataset source and description.
 
-## 9. Planned Experiments
+## 9. Experiments
 
 1. Descriptive statistical analysis.
 2. Correlation analysis.
@@ -193,15 +193,25 @@ produces an identical output file.
 python -m pytest -q
 ```
 
-Verified result: 29 passed.
+Verified result: 61 Python tests passed (29 data processing, 32 statistical analysis).
 
-### Pending
+### Power BI report and validation
 
-- Individual data processing project documentation.
-- Data processing Pull Request and integration into main.
-- Statistical analysis and experiments.
-- Power BI dashboard implementation.
-- Final project integration, report and presentation.
+Open [sales_dashboard.pbix](dashboard/sales_dashboard.pbix) in Power BI Desktop.
+Set Year, Region and Category to All for the full 2023–2024 comparison.
+See the [dashboard guide](dashboard/README.md) for refresh instructions.
+
+- [Statistical results](results/) include five CSV files.
+- [Power BI implementation](docs/lyubi/power_bi_specification.md) covers
+  the model, four report pages and selected DAX measures.
+- [Validation results](dashboard/validation/model_result.tsv) record 95
+  successful numerical checks across 25 measures. See the [test procedure](dashboard/validation/README.md)
+  for separate interaction tests.
+
+### Remaining team work
+
+Complete the statistical sections in the [shared report](docs/final/project_report.docx),
+review the joint conclusion and prepare the presentation.
 
 ## 12. Data and Security
 

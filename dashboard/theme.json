@@ -1,0 +1,44 @@
+{
+  "name": "Sales Analytics - Slate and Teal",
+  "dataColors": [
+    "#2454B5",
+    "#00796E",
+    "#B45309",
+    "#7546AA",
+    "#B43663",
+    "#39749A",
+    "#61732B",
+    "#565B7A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#18263B",
+  "tableAccent": "#2454B5",
+  "good": "#00796E",
+  "neutral": "#B45309",
+  "bad": "#BE3346",
+  "minimum": "#DBEAFE",
+  "center": "#6397DF",
+  "maximum": "#173D86",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#18263B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#18263B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#42526B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#18263B"
+    }
+  }
+}

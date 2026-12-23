@@ -1,0 +1,72 @@
+DEFINE
+    MEASURE SalesOrders[Total Sales] = SUM(SalesOrders[sales])
+    MEASURE SalesOrders[Total Cost] = SUM(SalesOrders[cost])
+    MEASURE SalesOrders[Total Profit] = SUM(SalesOrders[profit])
+    MEASURE SalesOrders[Profit Margin] = DIVIDE([Total Profit], [Total Sales])
+    MEASURE SalesOrders[Total Orders] = DISTINCTCOUNT(SalesOrders[order_id])
+    MEASURE SalesOrders[Total Customers] = DISTINCTCOUNT(SalesOrders[customer_id])
+    MEASURE SalesOrders[Total Quantity] = SUM(SalesOrders[quantity])
+    MEASURE SalesOrders[Loss Orders] =
+        COALESCE(CALCULATE([Total Orders], KEEPFILTERS(SalesOrders[profit] < 0)), 0)
+    MEASURE SalesOrders[Loss Rate] = DIVIDE([Loss Orders], [Total Orders])
+    /// Positive magnitude of losses on unprofitable orders.
+    MEASURE SalesOrders[Total Loss] =
+        -CALCULATE([Total Profit], KEEPFILTERS(SalesOrders[profit] < 0))
+
+    MEASURE SalesOrders[Average Sales] = AVERAGE(SalesOrders[sales])
+    MEASURE SalesOrders[Average Profit] = AVERAGE(SalesOrders[profit])
+    MEASURE SalesOrders[Average Discount] = AVERAGE(SalesOrders[discount])
+    MEASURE SalesOrders[Median Sales] = MEDIAN(SalesOrders[sales])
+    MEASURE SalesOrders[Minimum Sales] = MIN(SalesOrders[sales])
+    MEASURE SalesOrders[Maximum Sales] = MAX(SalesOrders[sales])
+    MEASURE SalesOrders[Sales Variance] =
+        IF(COUNT(SalesOrders[sales]) > 1, VAR.P(SalesOrders[sales]), IF([Total Orders] = 1, 0))
+    MEASURE SalesOrders[Sales Standard Deviation] = SQRT([Sales Variance])
+    MEASURE SalesOrders[Sales Profit Correlation] =
+        VAR MeanSales = [Average Sales]
+        VAR MeanProfit = [Average Profit]
+        VAR CrossProduct = SUMX(SalesOrders, (SalesOrders[sales] - MeanSales) * (SalesOrders[profit] - MeanProfit))
+        VAR SalesSquares = SUMX(SalesOrders, (SalesOrders[sales] - MeanSales) ^ 2)
+        VAR ProfitSquares = SUMX(SalesOrders, (SalesOrders[profit] - MeanProfit) ^ 2)
+        RETURN DIVIDE(CrossProduct, SQRT(SalesSquares * ProfitSquares))
+
+    MEASURE SalesOrders[Previous Month Sales] =
+        IF(HASONEVALUE('Calendar'[Year Month]),
+            CALCULATE([Total Sales], PREVIOUSMONTH('Calendar'[Date])))
+    MEASURE SalesOrders[Monthly Growth] =
+        VAR PriorSales = [Previous Month Sales]
+        RETURN IF(NOT ISBLANK([Total Sales]), DIVIDE([Total Sales] - PriorSales, PriorSales))
+    MEASURE SalesOrders[Previous Year Sales] =
+        CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+    MEASURE SalesOrders[Yearly Growth] =
+        VAR PriorSales = [Previous Year Sales]
+        RETURN IF(NOT ISBLANK([Total Sales]), DIVIDE([Total Sales] - PriorSales, PriorSales))
+    MEASURE SalesOrders[Category Sales Share] =
+        DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(SalesOrders[category])))
+    MEASURE SalesOrders[Product Profit Rank] =
+        IF(ISINSCOPE(SalesOrders[product_name]),
+            RANKX(ALLSELECTED(SalesOrders[product_name]), [Total Profit], , DESC, DENSE))
+
+EVALUATE
+    ROW(
+        "Orders", [Total Orders], "Customers", [Total Customers], "Units", [Total Quantity],
+        "Sales", [Total Sales], "Cost", [Total Cost], "Profit", [Total Profit],
+        "Loss orders", [Loss Orders], "Margin %", 100 * [Profit Margin],
+        "Median", [Median Sales], "Population SD", [Sales Standard Deviation],
+        "Pearson", [Sales Profit Correlation]
+    )
+
+EVALUATE
+    SUMMARIZECOLUMNS(
+        'Calendar'[Year Month],
+        "Sales", [Total Sales], "Growth %", 100 * [Monthly Growth]
+    )
+    ORDER BY 'Calendar'[Year Month]
+
+EVALUATE
+    CALCULATETABLE(
+        ROW("Orders", [Total Orders], "Sales", [Total Sales], "Profit", [Total Profit]),
+        SalesOrders[category] = "Technology",
+        SalesOrders[region] = "South",
+        'Calendar'[Year] = 2024
+    )
