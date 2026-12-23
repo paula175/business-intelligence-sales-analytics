@@ -20,9 +20,25 @@
   "center": "#6397DF",
   "maximum": "#173D86",
   "textClasses": {
-    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#18263B" },
-    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#18263B" },
-    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#42526B" },
-    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#18263B" }
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#18263B"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#18263B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#42526B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#18263B"
+    }
   }
 }

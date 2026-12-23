@@ -1,0 +1,12 @@
+Calendar =
+VAR FirstYear = YEAR(MIN(SalesOrders[order_date]))
+VAR LastYear = YEAR(MAX(SalesOrders[order_date]))
+RETURN
+    ADDCOLUMNS(
+        CALENDAR(DATE(FirstYear, 1, 1), DATE(LastYear, 12, 31)),
+        "Year", YEAR([Date]),
+        "Quarter", "Q" & QUARTER([Date]),
+        "Month Number", MONTH([Date]),
+        "Month", FORMAT([Date], "MMM", "en-US"),
+        "Year Month", FORMAT([Date], "yyyy-MM")
+    )
