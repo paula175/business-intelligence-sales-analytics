@@ -1,0 +1,77 @@
+createOrReplace
+	ref table SalesOrders
+
+		measure 'Total Sales' = SUM(SalesOrders[sales])
+			formatString: #,0.00
+
+		measure 'Total Cost' = SUM(SalesOrders[cost])
+			formatString: #,0.00
+
+		measure 'Total Profit' = SUM(SalesOrders[profit])
+			formatString: #,0.00
+
+		measure 'Profit Margin' = DIVIDE([Total Profit], [Total Sales])
+			formatString: 0.00%
+
+		measure 'Total Orders' = DISTINCTCOUNT(SalesOrders[order_id])
+			formatString: #,0
+
+		measure 'Total Customers' = DISTINCTCOUNT(SalesOrders[customer_id])
+			formatString: #,0
+
+		measure 'Total Quantity' = SUM(SalesOrders[quantity])
+			formatString: #,0
+
+		measure 'Loss Orders' = COALESCE(CALCULATE([Total Orders], KEEPFILTERS(SalesOrders[profit] < 0)), 0)
+			formatString: #,0
+
+		measure 'Loss Rate' = DIVIDE([Loss Orders], [Total Orders])
+			formatString: 0.00%
+
+		measure 'Total Loss' = -CALCULATE([Total Profit], KEEPFILTERS(SalesOrders[profit] < 0))
+			formatString: #,0.00
+
+		measure 'Average Sales' = AVERAGE(SalesOrders[sales])
+			formatString: #,0.00
+
+		measure 'Average Profit' = AVERAGE(SalesOrders[profit])
+			formatString: #,0.00
+
+		measure 'Average Discount' = AVERAGE(SalesOrders[discount])
+			formatString: 0.00%
+
+		measure 'Median Sales' = MEDIAN(SalesOrders[sales])
+			formatString: #,0.00
+
+		measure 'Minimum Sales' = MIN(SalesOrders[sales])
+			formatString: #,0.00
+
+		measure 'Maximum Sales' = MAX(SalesOrders[sales])
+			formatString: #,0.00
+
+		measure 'Sales Variance' = IF(COUNT(SalesOrders[sales]) > 1, VAR.P(SalesOrders[sales]), IF([Total Orders] = 1, 0))
+			formatString: #,0.00
+
+		measure 'Sales Standard Deviation' = SQRT([Sales Variance])
+			formatString: #,0.00
+
+		measure 'Sales Profit Correlation' = VAR MeanSales = [Average Sales] VAR MeanProfit = [Average Profit] VAR CrossProduct = SUMX(SalesOrders, (SalesOrders[sales] - MeanSales) * (SalesOrders[profit] - MeanProfit)) VAR SalesSquares = SUMX(SalesOrders, (SalesOrders[sales] - MeanSales) ^ 2) VAR ProfitSquares = SUMX(SalesOrders, (SalesOrders[profit] - MeanProfit) ^ 2) RETURN DIVIDE(CrossProduct, SQRT(SalesSquares * ProfitSquares))
+			formatString: 0.0000
+
+		measure 'Previous Month Sales' = IF(HASONEVALUE('Calendar'[Year Month]), CALCULATE([Total Sales], PREVIOUSMONTH('Calendar'[Date])))
+			formatString: #,0.00
+
+		measure 'Monthly Growth' = VAR PriorSales = [Previous Month Sales] RETURN IF(NOT ISBLANK([Total Sales]), DIVIDE([Total Sales] - PriorSales, PriorSales))
+			formatString: 0.00%
+
+		measure 'Previous Year Sales' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+			formatString: #,0.00
+
+		measure 'Yearly Growth' = VAR PriorSales = [Previous Year Sales] RETURN IF(NOT ISBLANK([Total Sales]), DIVIDE([Total Sales] - PriorSales, PriorSales))
+			formatString: 0.00%
+
+		measure 'Category Sales Share' = DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(SalesOrders[category])))
+			formatString: 0.00%
+
+		measure 'Product Profit Rank' = IF(ISINSCOPE(SalesOrders[product_name]), RANKX(ALLSELECTED(SalesOrders[product_name]), [Total Profit], , DESC, DENSE))
+			formatString: #,0
